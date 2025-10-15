@@ -1,0 +1,33 @@
+@extends('layout.app')
+
+@section('content')
+    <h3>Tambah Siswa</h3>
+    <hr>
+    <form action="{{ route('students.store') }}" method="POST">
+        @csrf
+        <div class="mb-3">
+            <label for="nisn" class="form-label">NISN</label>
+            <input type="text" class="form-control @error('nisn') is-invalid @enderror" id="nisn" name="nisn" value="{{ old('nisn') }}" required>
+            @error('nisn')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+        <div class="mb-3">
+            <label for="name" class="form-label">Nama</label>
+            <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name" value="{{ old('name') }}" required>
+            @error('name')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+        <div class="mb-3">
+            <label for="class" class="form-label">Kelas</label>
+            <input type="text" class="form-control @error('class') is-invalid @enderror" id="class" name="class" value="{{ old('class') }}" required>
+            @error('class')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+        <button type="submit" class="btn btn-primary">Simpan</button>
+        <a href="{{ route('students.index') }}" class="btn btn-secondary">Kembali</a>
+    </form>
+@endsection
+
